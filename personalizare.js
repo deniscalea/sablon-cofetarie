@@ -16,7 +16,7 @@
 
   /* data: cel mai devreme peste [zileTort] zile, dacă e un număr */
   var z = parseInt(D.zileTort, 10), azi = new Date(); azi.setDate(azi.getDate() + (z > 0 ? z : 1));
-  f.data.min = azi.toISOString().slice(0, 10);
+  f.data.min = azi.getFullYear() + "-" + String(azi.getMonth() + 1).padStart(2, "0") + "-" + String(azi.getDate()).padStart(2, "0");
 
   /* cremele: între 1 și maxCreme */
   var cremeBox = document.getElementById('p-creme'), contor = document.getElementById('p-contor');

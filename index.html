@@ -44,6 +44,7 @@
   .pick { position: absolute; z-index: 2; transform: translate(-50%, -50%); border-radius: 50%; cursor: pointer; background: none; border: 0; padding: 0; color: inherit; font: inherit;
     opacity: 0; pointer-events: none; transition: opacity .8s; -webkit-tap-highlight-color: transparent; }
   .done .pick { opacity: 1; pointer-events: auto; }
+  .done .tag b, .done .tag i { pointer-events: auto; cursor: pointer; }
   .pick:focus-visible { outline: none; }
   /* eticheta: un fir subțire auriu se ridică din desert, apoi numele apare literă cu literă, din ceață, și dedesubt un link discret */
   .tag { position: absolute; left: 50%; bottom: 96%; width: max-content; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
@@ -183,7 +184,7 @@
   }
 
 </style>
-<script>/* dacă telefonul ține o variantă veche a paginii, o ia pe cea nouă */(function(){var V="9";try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t</head></head>t!==V</head></head>sessionStorage.getItem("rv")!==t){sessionStorage.setItem("rv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}})}catch(e){}})();</script>
+<script>/* dacă telefonul ține o variantă veche a paginii, o ia pe cea nouă */(function(){var V="10";try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("rv")!==t){sessionStorage.setItem("rv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}})}catch(e){}})();</script>
 </head>
 <body class="opening">
   <main class="stage" id="stage">

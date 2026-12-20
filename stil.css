@@ -275,3 +275,11 @@ textarea.camp { resize: vertical; }
   .suna { min-height: 56px; font-size: 16px; }
   .wa { width: 56px; height: 56px; }
 }
+
+/* ——— reparații după verificare ——— */
+@media (max-width: 640px) {
+  .sigla { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meniu { column-gap: 14px; }
+  .jos a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 380px) { .sigla { font-size: 16px; } .meniu-link { font-size: 11.5px; letter-spacing: .1em; } }
