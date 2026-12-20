@@ -84,7 +84,7 @@
   @media (hover: none) { .done .halo { opacity: .7; transform: scale(1); transition-delay: 1.2s; } .done .tag i::after { transform: scaleX(1); transition-delay: 1.4s; } }
 
   .skip { position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); font: inherit; font-size: .88rem; color: var(--ink);
-    background: rgba(42, 25, 18, .32); border: 1px solid rgba(255, 248, 243, .35); padding: 8px 15px; border-radius: 99px; cursor: pointer;
+    background: rgba(26, 14, 9, .62); border: 1px solid rgba(255, 226, 200, .55); padding: 11px 20px; border-radius: 99px; cursor: pointer; font-weight: 600; letter-spacing: .02em; box-shadow: 0 6px 24px rgba(0,0,0,.35);
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity .4s; }
   .done ~ .skip { opacity: 0; pointer-events: none; }
   .note { position: fixed; z-index: 3; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); text-align: center; font-size: .75rem; color: rgba(255, 248, 243, .78);
@@ -111,9 +111,9 @@
     .tag { white-space: nowrap; }
     .tag b { font-size: 1.45rem; }
     .tag i { font-size: 10px; letter-spacing: .2em; margin-top: 10px; }
-    .skip { font-size: .82rem; padding: 7px 13px; }
+    .skip { font-size: .95rem; padding: 12px 20px; min-height: 44px; }
   }
-  @media (prefers-reduced-motion: reduce) { .film video { display: none; } .film img { opacity: 1; } .cue i { animation: none; } }
+
 </style>
 </head>
 <body class="opening">
@@ -151,7 +151,7 @@
       tall: { src: 'vid/intrare-916.mp4', w: 1080, h: 1920, first: 'img/casa-916.jpg', last: 'img/torturi-916.jpg', end: 1,
               cake: { 'pk-c': { x: 328, y: 1037, r: 110 }, 'pk-r': { x: 858, y: 1063, r: 190 } } }
     };
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = false; /* filmul merge de la scroll, deci îl arătăm oricum (și pe telefoanele cu „reducere mișcare”) */
     function pickSet() { return innerWidth / innerHeight < .8 ? 'tall' : 'wide'; }
     var key = pickSet(), S = SETS[key], ready = false, done = false, cur = 0, target = 0;
     function clamp(x) { return Math.max(0, Math.min(1, x)); }
@@ -223,7 +223,11 @@
       }
       requestAnimationFrame(tick);
     }
-    document.getElementById('skip').addEventListener('click', function () { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+    document.getElementById('skip').addEventListener('click', function () {
+      /* intrare automată pe ușă, lent (~4,5 s), cu pornire și oprire moale */
+      document.documentElement.style.overflow = ''; var y0 = scrollY, y1 = document.documentElement.scrollHeight - innerHeight, t0 = performance.now(), D = 4500;
+      (function pas(t) { var p = Math.min(1, (t - t0) / D), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; scrollTo(0, y0 + (y1 - y0) * e); if (p < 1) requestAnimationFrame(pas); })(t0);
+    });
 
     document.querySelectorAll('.pick').forEach(function (b) {
       b.addEventListener('click', function () {

@@ -108,7 +108,7 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (rulez) id = requestAnimationFrame(cadru);
   }
-  function porneste() { if (rulez || reduce.matches || document.hidden || !vizibil) return; rulez = true; id = requestAnimationFrame(cadru); }
+  function porneste() { if (rulez || document.hidden || !vizibil) return; rulez = true; id = requestAnimationFrame(cadru); }
   function opreste() { rulez = false; cancelAnimationFrame(id); }
   document.addEventListener('visibilitychange', function () { document.hidden ? opreste() : porneste(); });
   reduce.addEventListener('change', function () { reduce.matches ? (opreste(), cadru(performance.now())) : porneste(); });
