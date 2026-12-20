@@ -264,7 +264,10 @@
       place();
     });
 
-    var intrat = false; try { intrat = !!sessionStorage.getItem('intrat'); } catch (e) {}
+    /* refresh = animația de la început; doar „Înapoi” (butonul nostru sau al browserului) sare direct la deserturi */
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+    var intrat = false; try { intrat = nav === 'back_forward' && !!sessionStorage.getItem('intrat'); } catch (e) {}
+    if (nav === 'reload') { intrat = false; if (location.hash) history.replaceState(null, '', location.pathname); }
     if (location.hash === '#inauntru' || intrat) {
       /* înapoi din site: direct în fața torturilor, fără film */
       history.replaceState(null, '', location.pathname); document.body.classList.remove('opening');
