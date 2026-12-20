@@ -128,7 +128,7 @@
     transition: opacity .8s ease 1s, transform 1s cubic-bezier(.2, .75, .2, 1) 1s; }
   .done ~ .alege { opacity: 1; transform: none; pointer-events: auto; }
   .go ~ .alege { opacity: 0 !important; transition: opacity .4s; }
-  .alege button { min-height: 72px; border: 0; border-radius: 99px; font: 600 19px/1 var(--sans); letter-spacing: .06em; cursor: pointer;
+  .alege button { min-height: 56px; border: 0; border-radius: 99px; font: 600 16px/1 var(--sans); letter-spacing: .06em; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 10px; -webkit-tap-highlight-color: transparent; }
   .alege .a-c { background: #fff4e8; color: #2a170f; }
   .alege .a-r { background: #f4b7c6; color: #3a0f1c; }
@@ -166,18 +166,18 @@
   @media (max-aspect-ratio: 4/5) {
     .tag { white-space: nowrap; }
     /* telefon: căsuța mai aproape la început, apoi camera se retrage lin cât rulează filmul */
-    .film video { transform: scale(1.28); transform-origin: 50% 60%; }
-    .opening .film video { transform: scale(1.4); }
+    .film video { transform: scale(1.16); transform-origin: 50% 60%; }
+    .opening .film video { transform: scale(1.26); }
     .stage.playing .film video { transform: none; transition: transform 5.6s cubic-bezier(.45, 0, .25, 1), filter 2.2s ease-out; }
-    .l-nume { font-size: 7.4rem; }
-    .l-sus { font-size: 24px; letter-spacing: .42em; margin-right: -.42em; }
-    .l-ico { width: 96px; }
-    .l-flor { width: 270px; }
-    .tag b { font-size: 2.7rem; }
+    .l-nume { font-size: 5rem; }
+    .l-sus { font-size: 15px; letter-spacing: .4em; margin-right: -.4em; }
+    .l-ico { width: 58px; }
+    .l-flor { width: 190px; }
+    .tag b { font-size: 2.05rem; }
     .tag i { display: none; }
     .fir { height: clamp(24px, 4vh, 40px); }
-    .w-btn { min-height: 76px; font-size: 21px; padding: 0 56px; }
-    .note { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 92px); font-size: 1rem; }
+    .w-btn { min-height: 58px; font-size: 16px; padding: 0 40px; }
+    .note { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 76px); font-size: .85rem; }
     .alege { display: grid; }
     .skip { font-size: .95rem; padding: 12px 20px; min-height: 44px; }
   }
@@ -222,7 +222,7 @@
       <button class="w-btn" id="intra" type="button">Intră <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
-  <p class="note">Demo: cofetărie de exemplu. <span id="ver"></span></p>
+  <p class="note">Demo: cofetărie de exemplu.</p>
   <nav class="alege" aria-label="Alege">
     <button type="button" class="a-c" data-pick="pk-c">Torturi <span aria-hidden="true">→</span></button>
     <button type="button" class="a-r" data-pick="pk-r">Prăjituri <span aria-hidden="true">→</span></button>
@@ -266,7 +266,7 @@
     /* logoul urcă sus, dar rămâne întreg în partea vizibilă a ecranului (și sub bara browserului pe telefon) */
     function sus() {
       if (logo.classList.contains('up')) return;
-      var tall = innerWidth / innerHeight < .8, s = tall ? .58 : .42, r = logo.getBoundingClientRect();
+      var tall = innerWidth / innerHeight < .8, s = tall ? .72 : .42, r = logo.getBoundingClientRect();
       var top = (window.visualViewport ? visualViewport.offsetTop : 0) + Math.max(tall ? 26 : 14, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0);
       logo.style.transform = 'translate(-50%, -50%) translateY(' + (top - r.top) + 'px) scale(' + s + ')';
       logo.classList.add('up');
@@ -336,7 +336,6 @@
     });
     document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById(a.dataset.pick).click(); }); });
     addEventListener('pageshow', function (e) { if (e.persisted) { st.classList.remove('go'); } });
-    document.getElementById('ver').textContent = '· v5 · ' + innerWidth + 'px';
   })();
 </script>
 </body>
