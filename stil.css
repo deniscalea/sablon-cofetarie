@@ -252,3 +252,34 @@ textarea.camp { resize: vertical; }
   .detaliu h2 { font-size: 32px; }
   .detaliu dd { font-size: 17px; }
 }
+
+/* ——— Telefon, pasul 2: și mai mare ——— */
+@media (max-width: 640px) {
+  body { font-size: 19px; }
+  .inapoi { width: auto; height: 56px; padding: 0 20px 0 14px; gap: 8px; font-size: 14px; letter-spacing: .1em; }
+  .inapoi span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .inapoi svg { width: 26px; height: 26px; }
+  .meniu { grid-template-columns: 1fr; justify-items: center; padding-top: calc(max(14px, env(safe-area-inset-top)) + 66px); gap: 6px; }
+  .meniu-link:first-child { display: none; }
+  .meniu-link:last-child { position: fixed; z-index: 40; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+    display: inline-flex; align-items: center; height: 56px; padding: 0 20px; border-radius: 99px; font-size: 14px; letter-spacing: .1em;
+    background: rgba(20, 10, 6, .72); box-shadow: 0 0 0 1px rgba(236, 205, 170, .4), 0 8px 24px rgba(0,0,0,.35);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .sigla { font-size: 26px; }
+  .mic { font-size: 14.5px; }
+  .sus h1 { font-size: 76px; }
+  .sus-sub { font-size: 19.5px; }
+  .buton { min-height: 62px; font-size: 16.5px; }
+  .personalizeaza { max-width: none; }
+  .grila { gap: 48px; }
+  .produs-nr { font-size: 14px; }
+  .produs-nume { font-size: 27px; }
+  .produs-pret { font-size: 18px; }
+  .poza .eticheta { font-size: 12.5px; }
+  .suna { min-height: 62px; font-size: 17.5px; }
+  .wa { width: 62px; height: 62px; }
+  .chip span { min-height: 52px; font-size: 16.5px; padding: 0 18px; }
+  .pers h2 { font-size: 40px; }
+  .pers legend, .p-camp > span { font-size: 13.5px; }
+  .camp { min-height: 58px; font-size: 18px; }
+}
