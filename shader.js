@@ -20,7 +20,11 @@
   var ton = TONURI[cv.dataset.ton] || TONURI.ciocolata;
 
   var FS = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+    'precision highp float;',
+    '#else',
     'precision mediump float;',
+    '#endif',
     'uniform vec2 R; uniform float T; uniform vec2 M; uniform float P; uniform float G;',
     'uniform vec3 CA; uniform vec3 CB; uniform vec3 CC; uniform vec3 CL;',
     'float h(vec2 p){ p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 19.19); return fract(p.x * p.y); }',
@@ -41,7 +45,7 @@
     '  vec2 p = (gl_FragCoord.xy - 0.5 * R) / R.y;',
     '  float e = 4.0 / R.y;',
     '  float hc = H(p);',
-    '  vec3 nr = normalize(vec3(H(p - vec2(e, 0.0)) - H(p + vec2(e, 0.0)), H(p - vec2(0.0, e)) - H(p + vec2(0.0, e)), e * 1.2));',
+    '  vec3 nr = normalize(vec3(2.0 * (hc - H(p + vec2(e, 0.0))), 2.0 * (hc - H(p + vec2(0.0, e))), e * 1.2));',
     '  vec3 L = normalize(vec3(-0.45, 0.65, 0.62));',
     '  vec3 V = vec3(0.0, 0.0, 1.0);',
     '  float dif = clamp(dot(nr, L), 0.0, 1.0);',
@@ -81,7 +85,7 @@
   gl.uniform1f(U.G, glazura ? 1 : 0);
 
   /* rezoluție: telefon mai mică, ca să nu se încălzească. Mărimea vine din canvas (tot ecranul sau doar banda de sus). */
-  var mic = matchMedia('(max-width: 768px)').matches;
+  var mic = matchMedia('(max-width: 768px), (pointer: coarse)').matches;
   var SCALA = mic ? 0.4 : 0.5;
   function marime() {
     var w = Math.max(1, Math.round(cv.clientWidth * SCALA)), hh = Math.max(1, Math.round(cv.clientHeight * SCALA));
@@ -99,11 +103,13 @@
   addEventListener('pointermove', function (e) { muta(e.clientX, e.clientY); }, { passive: true });
   addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) muta(t.clientX, t.clientY); }, { passive: true });
 
-  var t0 = performance.now(), rulez = false, id = 0;
+  var t0 = performance.now(), rulez = false, id = 0, ult = 0, PAS = mic ? 1000 / 31 : 0;
   function cadru(now) {
+    if (PAS && rulez && now - ult < PAS) { id = requestAnimationFrame(cadru); return; }
+    ult = now;
     mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
     apasare += (tinta - apasare) * 0.05; tinta *= 0.985;
-    gl.uniform1f(U.T, (now - t0) / 1000);
+    gl.uniform1f(U.T, ((now - t0) / 1000) % 3600);
     gl.uniform2f(U.M, mx, my); gl.uniform1f(U.P, apasare);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (rulez) id = requestAnimationFrame(cadru);
