@@ -18,7 +18,7 @@
   html { background: #2a1912; }
   :root { --serif: "Young Serif", Georgia, serif; --sans: "Figtree", system-ui, sans-serif; }
   body { background: #2a1912; color: var(--ink); font: 500 1rem/1.5 var(--sans); }
-  .track { height: 480vh; height: 480svh; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   .stage { position: fixed; inset: 0; overflow: hidden; background: #2a1912; }
   .film { position: absolute; inset: 0; transform-origin: 50% 50%; }
   .film video, .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -101,6 +101,28 @@
   .go .film { transform: scale(1.18); transition: transform 1.7s cubic-bezier(.5, 0, .15, 1); }
   .go .pick, .go ~ .mark, .go ~ .note { opacity: 0 !important; transition: opacity .5s ease; }
 
+  /* bun venit: peste căsuță, un salut și un singur buton mare; la apăsare filmul pornește singur */
+  .welcome { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; text-align: center; padding: 24px;
+    background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(26, 14, 9, .55), rgba(26, 14, 9, .2) 70%, rgba(26, 14, 9, .05));
+    transition: opacity .9s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .9s; }
+  .welcome.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  .w-in { display: flex; flex-direction: column; align-items: center; }
+  .w-sub, .w-nume, .w-btn { opacity: 0; transform: translateY(14px); filter: blur(6px);
+    transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .75, .2, 1), filter 1s ease; }
+  .ready .w-sub, .ready .w-nume, .ready .w-btn { opacity: 1; transform: none; filter: blur(0); }
+  .ready .w-nume { transition-delay: .2s; } .ready .w-btn { transition-delay: .55s; }
+  .w-sub { font: 500 clamp(13px, 1.4vw, 15px)/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: #f6dcae;
+    text-shadow: 0 2px 16px rgba(20, 10, 6, .8); }
+  .w-nume { margin: 18px 0 34px; font: 400 clamp(2.6rem, 7vw, 5.4rem)/1.05 var(--serif); color: #fff8f0; text-shadow: 0 4px 40px rgba(20, 10, 6, .75); max-width: 14ch; }
+  .w-btn { display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 40px; border: 0; border-radius: 99px; cursor: pointer;
+    background: #fff4e8; color: #2a170f; font: 600 17px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    box-shadow: 0 0 0 0 rgba(255, 236, 214, .5), 0 14px 40px rgba(0, 0, 0, .45); animation: puls 2.6s ease-out 2s infinite; -webkit-tap-highlight-color: transparent; }
+  .w-btn:hover { background: #fff; }
+  .w-btn svg { transition: transform .4s cubic-bezier(.2, .75, .2, 1); }
+  .w-btn:hover svg { transform: translateX(4px); }
+  .w-btn[aria-busy="true"] { opacity: .75; }
+  @keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(255, 236, 214, .45), 0 14px 40px rgba(0,0,0,.45); } 70%, 100% { box-shadow: 0 0 0 22px rgba(255, 236, 214, 0), 0 14px 40px rgba(0,0,0,.45); } }
+  .stage.playing .film video { transform: none; filter: none; }
   /* deschiderea: căsuța se limpezește singură din ceață; abia apoi merge scroll-ul */
   .film video { transition: transform 2.6s cubic-bezier(.2, .7, .2, 1), filter 2.2s ease-out; }
   .opening .film video { transform: scale(1.12); filter: blur(12px) brightness(.55); }
@@ -109,15 +131,16 @@
 
   @media (max-aspect-ratio: 4/5) {
     .tag { white-space: nowrap; }
-    .tag b { font-size: 1.45rem; }
-    .tag i { font-size: 10px; letter-spacing: .2em; margin-top: 10px; }
+    .tag b { font-size: 1.9rem; }
+    .tag i { font-size: 12px; letter-spacing: .18em; margin-top: 12px; padding: 10px 4px 8px; }
+    .mark { font-size: 1.6rem; }
+    .note { font-size: .85rem; }
     .skip { font-size: .95rem; padding: 12px 20px; min-height: 44px; }
   }
 
 </style>
 </head>
 <body class="opening">
-  <div class="track" aria-hidden="true"></div>
   <main class="stage" id="stage">
     <div class="film" id="film">
       <video id="v" muted playsinline preload="auto" aria-hidden="true"></video>
@@ -134,15 +157,21 @@
   </main>
   <p class="mark" aria-hidden="true" data-camp="nume">[Numele cofetăriei]</p>
   <h1 hidden data-camp="nume">[Numele cofetăriei]</h1>
-  <div class="cuewrap"><div class="cue" id="cue">Dă scroll ca să intri pe ușă<i></i></div></div>
-  <button class="skip" id="skip">Intră direct</button>
+  <section class="welcome" id="welcome" aria-label="Bun venit">
+    <div class="w-in">
+      <p class="w-sub">Bine ați venit la</p>
+      <p class="w-nume" data-camp="nume">[Numele cofetăriei]</p>
+      <button class="w-btn" id="intra" type="button">Intră <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
   <p class="note">Demo: cofetărie de exemplu.</p>
 
 <script src="date.js"></script>
 <script>document.querySelectorAll("[data-camp]").forEach(function (e) { var v = (window.COFETARIE || {})[e.dataset.camp]; if (v) e.textContent = v; });</script>
 <script>
   (function () {
-    var st = document.getElementById('stage'), film = document.getElementById('film'), v = document.getElementById('v'), still = document.getElementById('still'), cue = document.getElementById('cue');
+    var st = document.getElementById('stage'), film = document.getElementById('film'), v = document.getElementById('v'), still = document.getElementById('still');
+    var welcome = document.getElementById('welcome'), intra = document.getElementById('intra');
     /* două filmări ale aceluiași drum: orizontală (PC, tabletă culcată) și verticală (telefon).
        cake: centrul și raza fiecărui tort în ultimul cadru, în pixelii clipului. */
     var SETS = {
@@ -152,81 +181,63 @@
               cake: { 'pk-c': { x: 328, y: 1037, r: 110 }, 'pk-r': { x: 858, y: 1063, r: 190 } } }
     };
     var reduce = false; /* filmul merge de la scroll, deci îl arătăm oricum (și pe telefoanele cu „reducere mișcare”) */
+    /* filmul nu mai merge din scroll: se redă singur, nativ, cu cadrele lui (fără sărituri de la căutare) */
     function pickSet() { return innerWidth / innerHeight < .8 ? 'tall' : 'wide'; }
-    var key = pickSet(), S = SETS[key], ready = false, done = false, cur = 0, target = 0;
-    function clamp(x) { return Math.max(0, Math.min(1, x)); }
+    var key = pickSet(), S = SETS[key], ready = false, vrea = false, gata = false;
 
     function load() {
       ready = false; v.poster = S.first; still.src = S.last;
       fetch(S.src).then(function (r) { return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); })
         .catch(function () { v.src = S.src; });
     }
-    v.addEventListener('loadeddata', function () {
-      ready = true;
-      /* Safari pe iPhone desenează cadrul abia după un play scurt */
-      var pr = v.play(); if (pr && pr.then) pr.then(function () { v.pause(); }).catch(function () {});
-    });
+    v.addEventListener('canplaythrough', function () { ready = true; if (vrea) porneste(); });
 
-    /* etichetele stau pe torturi: cadrul e întins „cover”, așa că mutăm coordonatele din clip pe ecran */
     function place() {
       var W = innerWidth, H = innerHeight, k = Math.max(W / S.w, H / S.h), ox = (W - S.w * k) / 2, oy = (H - S.h * k) / 2;
       Object.keys(S.cake).forEach(function (id) {
-        var b = document.getElementById(id), c = S.cake[id], d = c.r * 2 * k;
-        /* pe ecranele foarte înguste tortul din margine e tăiat puțin: ținem eticheta în ecran */
-        var x = ox + c.x * k;
+        var b = document.getElementById(id), c = S.cake[id], d = c.r * 2 * k, x = ox + c.x * k;
         b.style.left = x + 'px'; b.style.top = oy + c.y * k + 'px'; b.style.width = b.style.height = d + 'px';
-        /* eticheta rămâne întreagă în ecran chiar dacă tortul iese puțin din cadru */
         var tg = b.querySelector('.tag'), tw = tg.offsetWidth / 2, pad = 14;
         tg.style.marginLeft = (Math.max(pad + tw, Math.min(W - pad - tw, x)) - x) + 'px';
       });
     }
-
-    function prog() { var m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? clamp(scrollY / m) : 1; }
-    function tick() {
-      target = prog();
-      cur += (target - cur) * (Math.abs(target - cur) < .0005 ? 1 : .14);
-      if (ready && v.duration && !v.seeking) {
-        /* filmul se oprește la cadrul cu ambele torturi întregi (S.end); ultimele 3% din scroll țin cadrul pe loc, ca să ai timp să alegi */
-        var t = clamp(cur / .97) * (v.duration * S.end - .05);
-        if (Math.abs(v.currentTime - t) > .02) v.currentTime = t;
-      }
-      cue.style.opacity = st.classList.contains('go') ? 0 : 1 - clamp(cur / .03);
-      var d = cur > .965; if (d !== done) { done = d; st.classList.toggle('done', d); }
-      film.classList.toggle('still', !ready && d);
-      requestAnimationFrame(tick);
+    function final() {
+      if (gata) return; gata = true;
+      if (!st.classList.contains('playing')) film.classList.add('still'); st.classList.add('done'); welcome.classList.add('gone');
     }
+    function porneste() {
+      vrea = false; intra.removeAttribute('aria-busy');
+      welcome.classList.add('gone'); st.classList.add('playing');
+      v.currentTime = 0;
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () { st.classList.remove('playing'); final(); });
+    }
+    v.addEventListener('ended', final);
+    /* siguranță: dacă browserul nu trimite „ended”, oprim la ultimul cadru */
+    v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime >= v.duration - .06) final(); });
 
     document.querySelectorAll('[data-lit]').forEach(function (b) { var t = b.textContent; b.setAttribute('aria-label', t); b.innerHTML = t.split('').map(function (ch, i) { return '<span aria-hidden="true" style="--i:' + i + '">' + ch + '</span>'; }).join(''); });
     place();
     addEventListener('resize', function () {
-      var k2 = pickSet(); if (k2 !== key) { key = k2; S = SETS[key]; if (!reduce) load(); else still.src = S.last; }
+      var k2 = pickSet(); if (k2 !== key) { key = k2; S = SETS[key]; if (gata) still.src = S.last; else load(); }
       place();
     });
 
-    if (reduce) { document.body.classList.remove('opening'); still.src = S.last; done = true; st.classList.add('done'); cue.style.display = 'none'; }
-    else {
+    var intrat = false; try { intrat = !!sessionStorage.getItem('intrat'); } catch (e) {}
+    if (location.hash === '#inauntru' || intrat) {
+      /* înapoi din site: direct în fața torturilor, fără film */
+      history.replaceState(null, '', location.pathname); document.body.classList.remove('opening');
+      still.src = S.last; final();
+    } else {
       load();
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      var intrat = false; try { intrat = !!sessionStorage.getItem('intrat'); } catch (e) {}
-      if (location.hash === '#inauntru' || intrat) {
-        /* înapoi din site-uri: pornim direct în fața torturilor */
-        history.replaceState(null, '', location.pathname); document.body.classList.remove('opening');
-        scrollTo(0, document.documentElement.scrollHeight); cur = 1;
-      } else {
-        scrollTo(0, 0); document.documentElement.style.overflow = 'hidden';
-        var poster = new Image(); poster.src = S.first;
-        var open = function () {
-          requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('opening'); }); });
-          setTimeout(function () { document.documentElement.style.overflow = ''; }, 1800);
-        };
-        if (poster.complete) open(); else { poster.onload = poster.onerror = open; setTimeout(open, 2500); }
-      }
-      requestAnimationFrame(tick);
+      var poster = new Image(); poster.src = S.first;
+      var open = function () {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('opening'); welcome.classList.add('ready'); }); });
+      };
+      if (poster.complete) open(); else { poster.onload = poster.onerror = open; setTimeout(open, 2500); }
     }
-    document.getElementById('skip').addEventListener('click', function () {
-      /* intrare automată pe ușă, lent (~4,5 s), cu pornire și oprire moale */
-      document.documentElement.style.overflow = ''; var y0 = scrollY, y1 = document.documentElement.scrollHeight - innerHeight, t0 = performance.now(), D = 4500;
-      (function pas(t) { var p = Math.min(1, (t - t0) / D), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; scrollTo(0, y0 + (y1 - y0) * e); if (p < 1) requestAnimationFrame(pas); })(t0);
+    intra.addEventListener('click', function () {
+      if (ready) porneste();
+      else { vrea = true; intra.setAttribute('aria-busy', 'true'); }
     });
 
     document.querySelectorAll('.pick').forEach(function (b) {

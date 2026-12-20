@@ -228,3 +228,27 @@ textarea.camp { resize: vertical; }
   .p-rand { grid-template-columns: 1fr; gap: 0; }
   .chip span { font-size: 14.5px; padding: 0 14px; }
 }
+
+/* ——— Telefon: totul puțin mai mare și mai ușor de apăsat ——— */
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .inapoi { width: 52px; height: 52px; background: rgba(20, 10, 6, .72); box-shadow: 0 0 0 1px rgba(236, 205, 170, .4), 0 8px 24px rgba(0,0,0,.35); }
+  .inapoi svg { width: 26px; height: 26px; }
+  .meniu { padding-top: 18px; padding-bottom: 18px; }
+  .meniu-link { font-size: 13px; letter-spacing: .12em; padding: 14px 0; }
+  .sigla { font-size: 20px; }
+  .mic { font-size: 13.5px; }
+  .sus h1 { font-size: 66px; }
+  .sus-sub { font-size: 18px; line-height: 1.55; }
+  .buton { min-height: 58px; font-size: 15.5px; padding: 0 32px; }
+  .personalizeaza { width: 100%; max-width: 360px; }
+  .grila { grid-template-columns: 1fr; gap: 40px; }
+  .produs-nume { font-size: 23px; }
+  .produs-nr { font-size: 12.5px; }
+  .produs-pret { font-size: 16px; }
+  .suna { min-height: 58px; font-size: 16px; }
+  .wa { width: 58px; height: 58px; }
+  .inchide { width: 52px; height: 52px; font-size: 30px; }
+  .detaliu h2 { font-size: 32px; }
+  .detaliu dd { font-size: 17px; }
+}
