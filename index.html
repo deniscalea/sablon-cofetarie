@@ -121,6 +121,17 @@
   .w-btn svg { transition: transform .4s cubic-bezier(.2, .75, .2, 1); }
   .w-btn:hover svg { transform: translateX(4px); }
   .w-btn[aria-busy="true"] { opacity: .75; }
+  /* telefon: două butoane mari jos, ca să alegi ușor cu degetul */
+  .alege { display: none; position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 16px max(16px, env(safe-area-inset-left)) max(18px, calc(env(safe-area-inset-bottom) + 12px));
+    background: linear-gradient(rgba(20, 10, 6, 0), rgba(20, 10, 6, .7) 45%); opacity: 0; transform: translateY(24px); pointer-events: none;
+    transition: opacity .8s ease 1s, transform 1s cubic-bezier(.2, .75, .2, 1) 1s; }
+  .done ~ .alege { opacity: 1; transform: none; pointer-events: auto; }
+  .go ~ .alege { opacity: 0 !important; transition: opacity .4s; }
+  .alege button { min-height: 72px; border: 0; border-radius: 99px; font: 600 19px/1 var(--sans); letter-spacing: .06em; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; -webkit-tap-highlight-color: transparent; }
+  .alege .a-c { background: #fff4e8; color: #2a170f; }
+  .alege .a-r { background: #f4b7c6; color: #3a0f1c; }
   /* LOGO (inventat, de schimbat cu al clientului): stă în centru cât rulează filmul în fundal, apoi urcă sus, mic */
   .logo { position: fixed; z-index: 6; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; color: #fff8f0;
     transform: translate(-50%, -50%); transform-origin: 50% 0; pointer-events: none; will-change: transform;
@@ -154,17 +165,20 @@
 
   @media (max-aspect-ratio: 4/5) {
     .tag { white-space: nowrap; }
-    .tag b { font-size: 2.5rem; }
-    #pk-r .fir { height: clamp(40px, 7vh, 60px); }
-    .tag i { font-size: 14px; letter-spacing: .04em; margin-top: 12px; padding: 14px 4px 10px; }
-    .mark { font-size: 1.6rem; }
-    .logo.up { transform: translate(-50%, calc(-50vh + max(10px, env(safe-area-inset-top)))) scale(.6); }
-    .l-nume { font-size: 6.6rem; }
-    .l-sus { font-size: 21px; letter-spacing: .45em; }
-    .l-ico { width: 84px; }
-    .l-flor { width: 240px; }
-    .w-btn { min-height: 74px; font-size: 20px; padding: 0 52px; }
-    .note { font-size: 1.05rem; }
+    /* telefon: căsuța mai aproape la început, apoi camera se retrage lin cât rulează filmul */
+    .film video { transform: scale(1.28); transform-origin: 50% 60%; }
+    .opening .film video { transform: scale(1.4); }
+    .stage.playing .film video { transform: none; transition: transform 5.6s cubic-bezier(.45, 0, .25, 1), filter 2.2s ease-out; }
+    .l-nume { font-size: 7.4rem; }
+    .l-sus { font-size: 24px; letter-spacing: .42em; margin-right: -.42em; }
+    .l-ico { width: 96px; }
+    .l-flor { width: 270px; }
+    .tag b { font-size: 2.7rem; }
+    .tag i { display: none; }
+    .fir { height: clamp(24px, 4vh, 40px); }
+    .w-btn { min-height: 76px; font-size: 21px; padding: 0 56px; }
+    .note { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 92px); font-size: 1rem; }
+    .alege { display: grid; }
     .skip { font-size: .95rem; padding: 12px 20px; min-height: 44px; }
   }
 
@@ -209,8 +223,12 @@
     </div>
   </section>
   <p class="note">Demo: cofetărie de exemplu.</p>
+  <nav class="alege" aria-label="Alege">
+    <button type="button" class="a-c" data-pick="pk-c">Torturi <span aria-hidden="true">→</span></button>
+    <button type="button" class="a-r" data-pick="pk-r">Prăjituri <span aria-hidden="true">→</span></button>
+  </nav>
 
-<script src="date.js?v=3"></script>
+<script src="date.js?v=4"></script>
 <script>document.querySelectorAll("[data-camp]").forEach(function (e) { var v = (window.COFETARIE || {})[e.dataset.camp]; if (v) e.textContent = v; });</script>
 <script>
   (function () {
@@ -219,9 +237,9 @@
     /* două filmări ale aceluiași drum: orizontală (PC, tabletă culcată) și verticală (telefon).
        cake: centrul și raza fiecărui tort în ultimul cadru, în pixelii clipului. */
     var SETS = {
-      wide: { src: 'vid/intrare-169.mp4?v=3', w: 1920, h: 1080, first: 'img/casa-169.jpg', last: 'img/torturi-169.jpg', end: 1,
+      wide: { src: 'vid/intrare-169.mp4?v=4', w: 1920, h: 1080, first: 'img/casa-169.jpg', last: 'img/torturi-169.jpg', end: 1,
               cake: { 'pk-c': { x: 688, y: 640, r: 150 }, 'pk-r': { x: 1373, y: 654, r: 196 } } },
-      tall: { src: 'vid/intrare-916.mp4?v=3', w: 1080, h: 1920, first: 'img/casa-916.jpg', last: 'img/torturi-916.jpg', end: 1,
+      tall: { src: 'vid/intrare-916.mp4?v=4', w: 1080, h: 1920, first: 'img/casa-916.jpg', last: 'img/torturi-916.jpg', end: 1,
               cake: { 'pk-c': { x: 328, y: 1037, r: 110 }, 'pk-r': { x: 858, y: 1063, r: 190 } } }
     };
     var reduce = false; /* filmul merge de la scroll, deci îl arătăm oricum (și pe telefoanele cu „reducere mișcare”) */
@@ -245,10 +263,18 @@
         tg.style.marginLeft = (Math.max(pad + tw, Math.min(W - pad - tw, x)) - x) + 'px';
       });
     }
+    /* logoul urcă sus, dar rămâne întreg în partea vizibilă a ecranului (și sub bara browserului pe telefon) */
+    function sus() {
+      if (logo.classList.contains('up')) return;
+      var tall = innerWidth / innerHeight < .8, s = tall ? .58 : .42, r = logo.getBoundingClientRect();
+      var top = (window.visualViewport ? visualViewport.offsetTop : 0) + Math.max(tall ? 26 : 14, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0);
+      logo.style.transform = 'translate(-50%, -50%) translateY(' + (top - r.top) + 'px) scale(' + s + ')';
+      logo.classList.add('up');
+    }
     function final() {
       if (gata) return; gata = true;
       if (!st.classList.contains('playing')) film.classList.add('still'); st.classList.add('done'); welcome.classList.add('gone');
-      logo.classList.add('up');
+      sus();
     }
     function porneste() {
       vrea = false; intra.removeAttribute('aria-busy');
@@ -259,7 +285,7 @@
     v.addEventListener('ended', final);
     /* siguranță: dacă browserul nu trimite „ended”, oprim la ultimul cadru */
     v.addEventListener('timeupdate', function () {
-      if (v.duration && v.currentTime >= v.duration - 1.7) logo.classList.add('up');
+      if (v.duration && v.currentTime >= v.duration - 1.7) sus();
       if (v.duration && v.currentTime >= v.duration - .06) final();
     });
 
@@ -308,6 +334,7 @@
         setTimeout(function () { location.href = b.dataset.href; }, 1650);
       });
     });
+    document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById(a.dataset.pick).click(); }); });
     addEventListener('pageshow', function (e) { if (e.persisted) { st.classList.remove('go'); } });
   })();
 </script>
