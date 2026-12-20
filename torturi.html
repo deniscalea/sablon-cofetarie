@@ -14,17 +14,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="stil.css?v=8">
 <script>try { if (sessionStorage.getItem('intrare')) { document.documentElement.classList.add('sosire'); sessionStorage.removeItem('intrare'); } } catch (e) {}</script>
+<script>/* dacă telefonul ține o variantă veche a paginii, o ia pe cea nouă */(function(){var V="9";try{fetch("ver.txt?"+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t</head></head>t!==V</head></head>sessionStorage.getItem("rv")!==t){sessionStorage.setItem("rv",t);var u=new URL(location.href);u.searchParams.set("v",t);location.replace(u.href)}})}catch(e){}})();</script>
 </head>
 <body class="pagina-torturi">
 <canvas id="bg" data-ton="ciocolata" aria-hidden="true"></canvas>
 
-<a class="inapoi" href="index.html#inauntru" aria-label="Înapoi la alegere: torturi sau prăjituri"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Înapoi</span></a>
+<a class="inapoi" href="./?v=9#inauntru" aria-label="Înapoi la alegere: torturi sau prăjituri"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Înapoi</span></a>
 
 <header class="sus">
   
   <nav class="meniu" aria-label="Meniu">
-    <a href="index.html#inauntru" class="meniu-link">Căsuța</a>
-    <a href="index.html#inauntru" class="sigla" data-camp="nume">[Numele cofetăriei]</a>
+    <a href="./?v=9#inauntru" class="meniu-link">Căsuța</a>
+    <a href="./?v=9#inauntru" class="sigla" data-camp="nume">[Numele cofetăriei]</a>
     <a href="prajituri.html" class="meniu-link">Prăjituri</a>
   </nav>
   <div class="sus-text">
