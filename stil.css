@@ -252,3 +252,26 @@ textarea.camp { resize: vertical; }
   .detaliu h2 { font-size: 32px; }
   .detaliu dd { font-size: 17px; }
 }
+
+/* ——— Telefon: mărimi ca la casutadulce (2 coloane, text mic și aerisit) ——— */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .inapoi { width: 46px; height: 46px; }
+  .inapoi svg { width: 22px; height: 22px; }
+  .meniu { padding-top: 14px; padding-bottom: 14px; }
+  .meniu-link { font-size: 12.5px; letter-spacing: .14em; }
+  .sigla { font-size: 18px; }
+  .mic { font-size: 12px; }
+  .sus h1 { font-size: 54px; }
+  .sus-sub { font-size: 15.5px; line-height: 1.55; }
+  .buton { min-height: 52px; font-size: 14px; padding: 0 26px; }
+  .personalizeaza { max-width: 320px; }
+  .grila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
+  .produs-nr { font-size: 11px; }
+  .produs-nume { font-size: 16px; line-height: 1.25; }
+  .produs-pret { font-size: 13px; }
+  .poza .eticheta { font-size: 9.5px; letter-spacing: .14em; }
+  .poza svg { max-width: 58%; }
+  .suna { min-height: 56px; font-size: 16px; }
+  .wa { width: 56px; height: 56px; }
+}
