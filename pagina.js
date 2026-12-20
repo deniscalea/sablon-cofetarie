@@ -82,4 +82,5 @@
   }
 
   linkuri();
+  var vr = document.getElementById('ver'); if (vr) vr.textContent = 'v5 · ' + innerWidth + 'px';
 })();

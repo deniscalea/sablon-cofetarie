@@ -222,7 +222,7 @@
       <button class="w-btn" id="intra" type="button">Intră <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
-  <p class="note">Demo: cofetărie de exemplu.</p>
+  <p class="note">Demo: cofetărie de exemplu. <span id="ver"></span></p>
   <nav class="alege" aria-label="Alege">
     <button type="button" class="a-c" data-pick="pk-c">Torturi <span aria-hidden="true">→</span></button>
     <button type="button" class="a-r" data-pick="pk-r">Prăjituri <span aria-hidden="true">→</span></button>
@@ -336,6 +336,7 @@
     });
     document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById(a.dataset.pick).click(); }); });
     addEventListener('pageshow', function (e) { if (e.persisted) { st.classList.remove('go'); } });
+    document.getElementById('ver').textContent = '· v5 · ' + innerWidth + 'px';
   })();
 </script>
 </body>
