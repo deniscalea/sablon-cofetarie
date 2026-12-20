@@ -154,16 +154,17 @@
 
   @media (max-aspect-ratio: 4/5) {
     .tag { white-space: nowrap; }
-    .tag b { font-size: 2.15rem; }
-    #pk-r .fir { height: clamp(64px, 11vh, 100px); }
-    .tag i { font-size: 12.5px; letter-spacing: .08em; margin-top: 12px; padding: 12px 4px 9px; }
+    .tag b { font-size: 2.5rem; }
+    #pk-r .fir { height: clamp(40px, 7vh, 60px); }
+    .tag i { font-size: 14px; letter-spacing: .04em; margin-top: 12px; padding: 14px 4px 10px; }
     .mark { font-size: 1.6rem; }
-    .logo.up { transform: translate(-50%, calc(-50vh + max(14px, env(safe-area-inset-top)))) scale(.66); }
-    .l-nume { font-size: 5.2rem; }
-    .l-sus { font-size: 17px; }
-    .l-ico { width: 64px; }
-    .w-btn { min-height: 68px; font-size: 18px; padding: 0 46px; }
-    .note { font-size: .95rem; }
+    .logo.up { transform: translate(-50%, calc(-50vh + max(10px, env(safe-area-inset-top)))) scale(.6); }
+    .l-nume { font-size: 6.6rem; }
+    .l-sus { font-size: 21px; letter-spacing: .45em; }
+    .l-ico { width: 84px; }
+    .l-flor { width: 240px; }
+    .w-btn { min-height: 74px; font-size: 20px; padding: 0 52px; }
+    .note { font-size: 1.05rem; }
     .skip { font-size: .95rem; padding: 12px 20px; min-height: 44px; }
   }
 
@@ -209,7 +210,7 @@
   </section>
   <p class="note">Demo: cofetărie de exemplu.</p>
 
-<script src="date.js"></script>
+<script src="date.js?v=3"></script>
 <script>document.querySelectorAll("[data-camp]").forEach(function (e) { var v = (window.COFETARIE || {})[e.dataset.camp]; if (v) e.textContent = v; });</script>
 <script>
   (function () {
@@ -218,9 +219,9 @@
     /* două filmări ale aceluiași drum: orizontală (PC, tabletă culcată) și verticală (telefon).
        cake: centrul și raza fiecărui tort în ultimul cadru, în pixelii clipului. */
     var SETS = {
-      wide: { src: 'vid/intrare-169.mp4', w: 1920, h: 1080, first: 'img/casa-169.jpg', last: 'img/torturi-169.jpg', end: 1,
+      wide: { src: 'vid/intrare-169.mp4?v=3', w: 1920, h: 1080, first: 'img/casa-169.jpg', last: 'img/torturi-169.jpg', end: 1,
               cake: { 'pk-c': { x: 688, y: 640, r: 150 }, 'pk-r': { x: 1373, y: 654, r: 196 } } },
-      tall: { src: 'vid/intrare-916.mp4', w: 1080, h: 1920, first: 'img/casa-916.jpg', last: 'img/torturi-916.jpg', end: 1,
+      tall: { src: 'vid/intrare-916.mp4?v=3', w: 1080, h: 1920, first: 'img/casa-916.jpg', last: 'img/torturi-916.jpg', end: 1,
               cake: { 'pk-c': { x: 328, y: 1037, r: 110 }, 'pk-r': { x: 858, y: 1063, r: 190 } } }
     };
     var reduce = false; /* filmul merge de la scroll, deci îl arătăm oricum (și pe telefoanele cu „reducere mișcare”) */

@@ -283,3 +283,30 @@ textarea.camp { resize: vertical; }
   .pers legend, .p-camp > span { font-size: 13.5px; }
   .camp { min-height: 58px; font-size: 18px; }
 }
+
+/* ——— Telefon, pasul 3: mare de tot ——— */
+@media (max-width: 640px) {
+  body { font-size: 20px; }
+  .inapoi, .meniu-link:last-child { height: 64px; font-size: 16px; padding: 0 24px 0 18px; }
+  .inapoi svg { width: 30px; height: 30px; }
+  .meniu { padding-top: calc(max(14px, env(safe-area-inset-top)) + 76px); }
+  .sigla { font-size: 30px; }
+  .mic { font-size: 16px; letter-spacing: .16em; }
+  .sus h1 { font-size: 88px; }
+  .sus-sub { font-size: 21px; }
+  .buton { min-height: 68px; font-size: 18px; }
+  .produs-nr { font-size: 15px; }
+  .produs-nume { font-size: 31px; }
+  .produs-pret { font-size: 20px; }
+  .poza .eticheta { font-size: 14px; }
+  .suna { min-height: 68px; font-size: 19px; padding: 0 26px; }
+  .wa { width: 68px; height: 68px; }
+  .wa svg { width: 28px; height: 28px; }
+  .inchide { width: 60px; height: 60px; font-size: 34px; }
+  .detaliu h2 { font-size: 38px; }
+  .detaliu dt { font-size: 14px; }
+  .detaliu dd { font-size: 19px; }
+  .chip span { min-height: 58px; font-size: 18px; }
+  .pers h2 { font-size: 46px; }
+  .camp { min-height: 64px; font-size: 19px; }
+}
