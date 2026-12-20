@@ -2,6 +2,7 @@
    Tot ce e între [ ] rămâne vizibil pe site, ca să se vadă ce trebuie completat. */
 window.COFETARIE = {
   nume: '[Numele cofetăriei]',
+  logo: 'Aurora',           // numele scris de mână în logoul de la intrare (inventat pentru demo)
   oras: '[Oraș]',
   telefon: '07xx xxx xxx',
   telefonLink: '',          // ex: '0712345678' (fără spații). Gol = linkul nu sună nicăieri.

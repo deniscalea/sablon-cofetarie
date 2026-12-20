@@ -8,7 +8,7 @@
 <meta name="description" content="Intră pe ușă și alege: torturi la comandă sau prăjituri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* v5: un singur film, derulat de scroll: căsuța (cu numele scris cu glazură pe ea) → ușa se deschide →
      intri în cameră → te apropii de cele două torturi. Fără măști și fără straturi peste film:
@@ -121,6 +121,29 @@
   .w-btn svg { transition: transform .4s cubic-bezier(.2, .75, .2, 1); }
   .w-btn:hover svg { transform: translateX(4px); }
   .w-btn[aria-busy="true"] { opacity: .75; }
+  /* LOGO (inventat, de schimbat cu al clientului): stă în centru cât rulează filmul în fundal, apoi urcă sus, mic */
+  .logo { position: fixed; z-index: 6; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; color: #fff8f0;
+    transform: translate(-50%, -50%); transform-origin: 50% 0; pointer-events: none; will-change: transform;
+    transition: transform 1.5s cubic-bezier(.65, 0, .2, 1); }
+  .logo::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 175%; height: 190%; transform: translate(-50%, -50%);
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 10, 6, .55), rgba(20, 10, 6, .25) 55%, transparent); transition: opacity 1.2s; }
+  .logo.up { transform: translate(-50%, calc(-50vh + max(14px, env(safe-area-inset-top)))) scale(.42); }
+  .logo.up::before { opacity: .6; }
+  .l-ico { width: clamp(46px, 5vw, 60px); height: auto; }
+  .l-ico *, .l-flor * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .35, 1); }
+  .l-sus { margin-top: 10px; font: 500 clamp(15px, 1.7vw, 20px)/1 var(--sans); letter-spacing: .55em; margin-right: -.55em; opacity: 0; transform: translateY(8px);
+    transition: opacity 1s ease .5s, transform 1.2s cubic-bezier(.2, .75, .2, 1) .5s; text-shadow: 0 2px 18px rgba(20, 10, 6, .7); }
+  .l-nume { font: 400 clamp(4.2rem, 10vw, 8rem)/1.1 "Pinyon Script", cursive; margin: -.02em 0 -.08em; padding: 0 .25em; color: #fff4e6;
+    text-shadow: 0 4px 30px rgba(20, 10, 6, .6); clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(.6, 0, .2, 1) .9s; }
+  .l-flor { width: clamp(150px, 16vw, 210px); height: auto; margin-top: 2px; }
+  .l-flor * { transition-delay: 1.9s; }
+  .ready .l-ico *, .ready .l-flor * { stroke-dashoffset: 0; }
+  .ready .l-sus { opacity: 1; transform: none; }
+  .ready .l-nume { clip-path: inset(0 -10% 0 -10%); }
+  .go ~ .logo { opacity: 0; transition: opacity .5s; }
+  .welcome { background: none; place-items: end center; padding-bottom: max(48px, calc(env(safe-area-inset-bottom) + 36px)); }
+  .welcome .w-sub, .welcome .w-nume { display: none; }
+  .welcome:not(.blocat) { display: none; }
   @keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(255, 236, 214, .45), 0 14px 40px rgba(0,0,0,.45); } 70%, 100% { box-shadow: 0 0 0 22px rgba(255, 236, 214, 0), 0 14px 40px rgba(0,0,0,.45); } }
   .stage.playing .film video { transform: none; filter: none; }
   /* deschiderea: căsuța se limpezește singură din ceață; abia apoi merge scroll-ul */
@@ -134,6 +157,7 @@
     .tag b { font-size: 1.9rem; }
     .tag i { font-size: 12px; letter-spacing: .18em; margin-top: 12px; padding: 10px 4px 8px; }
     .mark { font-size: 1.6rem; }
+    .logo.up { transform: translate(-50%, calc(-50vh + max(14px, env(safe-area-inset-top)))) scale(.55); }
     .note { font-size: .85rem; }
     .skip { font-size: .95rem; padding: 12px 20px; min-height: 44px; }
   }
@@ -155,8 +179,22 @@
     <div class="spot" id="spot"></div>
     <div class="veil" id="veil"></div>
   </main>
-  <p class="mark" aria-hidden="true" data-camp="nume">[Numele cofetăriei]</p>
+  <p class="mark" hidden aria-hidden="true" data-camp="nume">[Numele cofetăriei]</p>
   <h1 hidden data-camp="nume">[Numele cofetăriei]</h1>
+  <div class="logo" id="logo" role="img" aria-label="Cofetăria">
+    <svg class="l-ico" viewBox="0 0 64 56" fill="none" stroke="#f3d6a6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path pathLength="1" d="M32 4c-2.4 2.6-2.4 4.6 0 6 2.4-1.4 2.4-3.4 0-6z"/>
+      <path pathLength="1" d="M22 18h20v10H22zM14 28h36v14H14z"/>
+      <path pathLength="1" d="M22 22c2.5 3 5 3 7.5 0s5 3 7.5 0M14 33c3 3.4 6 3.4 9 0s6 3.4 9 0 6 3.4 9 0 6 3.4 9 0"/>
+      <path pathLength="1" d="M32 10v8M6 46h52M26 52h12"/>
+    </svg>
+    <span class="l-sus">COFETĂRIA</span>
+    <span class="l-nume" data-camp="logo">Aurora</span>
+    <svg class="l-flor" viewBox="0 0 200 20" fill="none" stroke="#f3d6a6" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+      <path pathLength="1" d="M100 10c-10-9-22-9-30 0-8 9-22 9-30 0M100 10c10-9 22-9 30 0 8 9 22 9 30 0M100 10h-96M100 10h96"/>
+      <path pathLength="1" d="M100 5l4 5-4 5-4-5z"/>
+    </svg>
+  </div>
   <section class="welcome" id="welcome" aria-label="Bun venit">
     <div class="w-in">
       <p class="w-sub">Bine ați venit la</p>
@@ -171,7 +209,7 @@
 <script>
   (function () {
     var st = document.getElementById('stage'), film = document.getElementById('film'), v = document.getElementById('v'), still = document.getElementById('still');
-    var welcome = document.getElementById('welcome'), intra = document.getElementById('intra');
+    var welcome = document.getElementById('welcome'), intra = document.getElementById('intra'), logo = document.getElementById('logo');
     /* două filmări ale aceluiași drum: orizontală (PC, tabletă culcată) și verticală (telefon).
        cake: centrul și raza fiecărui tort în ultimul cadru, în pixelii clipului. */
     var SETS = {
@@ -204,16 +242,20 @@
     function final() {
       if (gata) return; gata = true;
       if (!st.classList.contains('playing')) film.classList.add('still'); st.classList.add('done'); welcome.classList.add('gone');
+      logo.classList.add('up');
     }
     function porneste() {
       vrea = false; intra.removeAttribute('aria-busy');
       welcome.classList.add('gone'); st.classList.add('playing');
       v.currentTime = 0;
-      var pr = v.play(); if (pr && pr.catch) pr.catch(function () { st.classList.remove('playing'); final(); });
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () { st.classList.remove('playing'); welcome.classList.remove('gone'); welcome.classList.add('blocat', 'ready'); });
     }
     v.addEventListener('ended', final);
     /* siguranță: dacă browserul nu trimite „ended”, oprim la ultimul cadru */
-    v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime >= v.duration - .06) final(); });
+    v.addEventListener('timeupdate', function () {
+      if (v.duration && v.currentTime >= v.duration - 1.7) logo.classList.add('up');
+      if (v.duration && v.currentTime >= v.duration - .06) final();
+    });
 
     document.querySelectorAll('[data-lit]').forEach(function (b) { var t = b.textContent; b.setAttribute('aria-label', t); b.innerHTML = t.split('').map(function (ch, i) { return '<span aria-hidden="true" style="--i:' + i + '">' + ch + '</span>'; }).join(''); });
     place();
@@ -226,12 +268,15 @@
     if (location.hash === '#inauntru' || intrat) {
       /* înapoi din site: direct în fața torturilor, fără film */
       history.replaceState(null, '', location.pathname); document.body.classList.remove('opening');
-      still.src = S.last; final();
+      logo.style.transition = 'none'; document.body.classList.add('ready'); still.src = S.last; final();
     } else {
       load();
       var poster = new Image(); poster.src = S.first;
-      var open = function () {
-        requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('opening'); welcome.classList.add('ready'); }); });
+      var deschis = false, open = function () {
+        if (deschis) return; deschis = true;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.remove('opening'); document.body.classList.add('ready'); }); });
+        /* filmul pornește singur, după ce logoul a început să se deseneze */
+        setTimeout(function () { if (ready) porneste(); else vrea = true; }, 1100);
       };
       if (poster.complete) open(); else { poster.onload = poster.onerror = open; setTimeout(open, 2500); }
     }
